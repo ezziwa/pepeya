@@ -3,7 +3,7 @@
 A single-page Astro site for **PEPEYA Events Limited**, built from the client’s Canva section
 designs and photography extracted from the company profile. The design is recreated in real HTML
 and CSS — the mockup JPGs are references, not page assets — with responsive layouts, accessible
-interactions and a Formspree-ready contact dialog.
+interactions and a Web3Forms-powered contact dialog.
 
 - Production: `https://pepeyaevents.com`
 - Contact: `pepeyaeventsltd@gmail.com` · `+256 704 196 300` · `+256 731 613 194`
@@ -14,7 +14,7 @@ interactions and a Formspree-ready contact dialog.
 - Hand-written CSS with design tokens; Satoshi + Instrument Serif, self-hosted
 - A few kilobytes of vanilla TypeScript for the menu, scroll reveals, back-to-top and contact dialog
 - `<dialog>` for the mobile menu and contact form (native focus handling)
-- Formspree for enquiries, with a `mailto:` fallback until an endpoint is configured
+- Web3Forms for enquiries, with a `mailto:` fallback if the key is ever removed
 
 ## Quick start
 
@@ -28,25 +28,26 @@ npm run check      # Astro + TypeScript diagnostics
 
 Node 22.23.4 or newer is required (see `package.json`).
 
-## Contact form (Formspree)
+## Contact form (Web3Forms)
 
-1. Create a form at <https://formspree.io> and copy its endpoint.
-2. Add the endpoint to `.env`:
+The form is already configured. It posts JSON to `https://api.web3forms.com/submit` with the
+access key from `src/config.ts`, then shows an inline success state without leaving the page.
 
-   ```bash
-   PUBLIC_FORMSPREE_ENDPOINT=https://formspree.io/f/your-form-id
-   ```
+- `subject` is set from the CTA that opened the dialog (for example “Website enquiry — PEPEYA
+  Experiences”). `from_name` is “PEPEYA Website”. The visitor’s `email` becomes the reply-to.
+- `botcheck` is the honeypot. If it is filled, the submission is silently discarded.
+- If a localhost test is rejected by CORS or bot protection, test on the deployed domain. The
+  production origin is approved by Web3Forms; change the website URL in the Web3Forms dashboard if
+  the domain changes.
+- The access key is public by design — it is visible in the page and only permits submissions to
+  the PEPEYA inbox. It cannot be used to read submissions. To rotate it, edit `src/config.ts` or
+  set `PUBLIC_WEB3FORMS_KEY` in `.env` and in the Cloudflare build environment; rotate it if it is
+  ever abused.
+- If the key is emptied, submitting falls back to a pre-filled email to the address in
+  `src/config.ts`.
 
-3. Rebuild and redeploy. In production, set the same variable in the Cloudflare build
-   environment before the build runs.
-
-The form posts via `fetch` with `Accept: application/json`, shows an inline success state, and
-keeps the user on the page. `_subject` is set from the CTA that opened the dialog (for example
-“Website enquiry — PEPEYA Experiences”) and `_gotcha` is a honeypot. If the variable is empty,
-submitting opens a pre-filled email to the address in `src/config.ts` instead.
-
-Add the production domain to Formspree’s allowed domains. The form is client-side only; there is
-no server to maintain.
+Web3Forms handles spam filtering and storage; there is no form server to maintain. Keep the
+Web3Forms mention in the privacy policy aligned with whichever provider is live.
 
 ## Deploy to Cloudflare Workers
 
@@ -65,7 +66,7 @@ Or connect the repository to **Workers Builds** in the Cloudflare dashboard:
 | --- | --- |
 | Build command | `npm run build` |
 | Deploy command | `npx wrangler deploy` |
-| Environment variable | `PUBLIC_FORMSPREE_ENDPOINT` |
+| Environment variable | `PUBLIC_WEB3FORMS_KEY` (optional override) |
 
 Then add the custom domain under **Workers → pepeya → Settings → Domains & Routes**. Add
 `pepeyaevents.com` and redirect `www` to the apex (or add both as custom domains). The
@@ -82,7 +83,7 @@ Custom-domain Pages deployments do not need the `base` change.
 
 | What | Where |
 | --- | --- |
-| Email, phones, WhatsApp, founder, domain, Formspree key | `src/config.ts` |
+| Email, phones, WhatsApp, founder, domain, Web3Forms key | `src/config.ts` |
 | Navigation | `src/config.ts` (`nav`) |
 | Six focus areas | `src/data/focus.ts` |
 | Four divisions | `src/data/divisions.ts` |

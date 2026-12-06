@@ -109,7 +109,7 @@ contactDialog?.addEventListener('click', (event) => {
 contactDialog?.addEventListener('close', syncScrollLock);
 
 /* ---------------------------------------------------------
-   Contact form — Formspree with mailto fallback
+   Contact form — Web3Forms with mailto fallback
    --------------------------------------------------------- */
 function setSubmitting(isSubmitting: boolean) {
   if (submitButton) submitButton.disabled = isSubmitting;
@@ -130,16 +130,16 @@ contactForm?.addEventListener('submit', async (event) => {
   if (!contactForm.reportValidity()) return;
 
   const data = new FormData(contactForm);
-  const honeypot = String(data.get('_gotcha') ?? '').trim();
-  if (honeypot) {
+  if (data.get('botcheck')) {
     showSuccess();
     return;
   }
 
-  const endpoint = (contactForm.dataset.endpoint ?? '').trim();
+  const endpoint = contactForm.action;
+  const accessKey = contactForm.dataset.key ?? '';
   const fallbackEmail = contactForm.dataset.email ?? '';
 
-  if (!endpoint || endpoint.includes('REPLACE_ME')) {
+  if (!accessKey) {
     const lines = [
       `Name: ${data.get('name') ?? ''}`,
       `Email: ${data.get('email') ?? ''}`,
@@ -148,7 +148,7 @@ contactForm?.addEventListener('submit', async (event) => {
       '',
       String(data.get('message') ?? ''),
     ];
-    const subject = String(data.get('_subject') ?? 'Website enquiry');
+    const subject = String(data.get('subject') ?? 'Website enquiry');
     window.location.href = `mailto:${fallbackEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
     if (formStatus) formStatus.textContent = 'Opening your email app…';
     return;
@@ -158,26 +158,29 @@ contactForm?.addEventListener('submit', async (event) => {
   if (formStatus) formStatus.textContent = '';
 
   try {
+    const payload = Object.fromEntries(data.entries());
     const response = await fetch(endpoint, {
       method: 'POST',
-      body: data,
-      headers: { Accept: 'application/json' },
+      body: JSON.stringify(payload),
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     });
 
-    if (response.ok) {
+    let result: { success?: boolean; message?: string } | null = null;
+    try {
+      result = (await response.json()) as { success?: boolean; message?: string };
+    } catch {
+      result = null;
+    }
+
+    if (response.ok && result?.success) {
       showSuccess();
       return;
     }
 
-    let message = `Something went wrong. Please email ${fallbackEmail} instead.`;
-    try {
-      const body = (await response.json()) as { errors?: { message?: string }[] };
-      const first = body.errors?.[0]?.message;
-      if (first) message = first;
-    } catch {
-      /* keep the fallback message */
+    if (formStatus) {
+      formStatus.textContent =
+        result?.message || `Something went wrong. Please email ${fallbackEmail} instead.`;
     }
-    if (formStatus) formStatus.textContent = message;
   } catch {
     if (formStatus) {
       formStatus.textContent = `We could not send that just now. Please email ${fallbackEmail} or try again.`;

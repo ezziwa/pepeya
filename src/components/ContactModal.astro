@@ -31,9 +31,9 @@ const interests = [
     <form
       class="contact-form"
       method="POST"
-      action={site.formspree || `mailto:${site.email}`}
+      action={site.web3forms.endpoint}
       data-contact-form
-      data-endpoint={site.formspree}
+      data-key={site.web3forms.key}
       data-email={site.email}
     >
       <div class="form-grid">
@@ -75,9 +75,11 @@ const interests = [
         We use your details only to respond. Read our <a href="/privacy">privacy policy</a>.
       </p>
 
-      <input type="hidden" name="_subject" value="Website enquiry" data-subject />
+      <input type="hidden" name="access_key" value={site.web3forms.key} />
+      <input type="hidden" name="subject" value="Website enquiry" data-subject />
+      <input type="hidden" name="from_name" value="PEPEYA Website" />
       <div class="hp" aria-hidden="true">
-        <label>Leave this field empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+        <label>Leave this field empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label>
       </div>
 
       <button class="btn btn--wide" type="submit" data-submit>
