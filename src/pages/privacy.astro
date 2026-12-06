@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/legal.css';
+import { site } from '../config';
+---
+<BaseLayout
+  title="Privacy policy — PEPEYA"
+  description="How PEPEYA Events Limited collects and uses the information you share through this website."
+  solidHeader
+>
+  <article class="legal container">
+    <header class="legal__head">
+      <p class="eyebrow">Legal</p>
+      <h1>Privacy policy</h1>
+      <p class="legal__updated">Last updated · December 2026</p>
+    </header>
+
+    <div class="legal__body">
+      <p>
+        PEPEYA Events Limited (“PEPEYA”, “we”, “us”) respects your privacy. This policy explains
+        what information we collect through this website, why we collect it, and how you can
+        contact us about it.
+      </p>
+
+      <h2>Information you give us</h2>
+      <p>
+        When you use the contact form or write to us by email, WhatsApp or phone, you may share
+        your name, email address, phone number, the nature of your enquiry and any other details
+        you choose to include in your message. We use this information only to respond to your
+        enquiry and to take the steps you request.
+      </p>
+
+      <h2>How the form is processed</h2>
+      <p>
+        Our contact form is delivered through a third-party form provider, Formspree. When you
+        submit the form, the information you enter is transmitted to and processed by Formspree
+        on our behalf, and is then sent to our email inbox. Formspree may process data outside
+        Uganda. You can read more in Formspree’s own privacy documentation at
+        <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener noreferrer">formspree.io</a>.
+      </p>
+
+      <h2>Cookies and analytics</h2>
+      <p>
+        This website does not set advertising or tracking cookies. We do not use third-party
+        analytics or profiling tools. Basic technical information may be processed by our hosting
+        provider to deliver the site securely and reliably.
+      </p>
+
+      <h2>How long we keep information</h2>
+      <p>
+        We keep enquiry correspondence only for as long as it is needed to respond, to maintain
+        a record of the relationship, or to meet legal and accounting obligations. You can ask us
+        to delete your enquiry at any time.
+      </p>
+
+      <h2>Your choices</h2>
+      <p>
+        You may ask us for a copy of the information you have shared, ask us to correct it, or ask
+        us to delete it. To make a request, email
+        <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+
+      <h2>Changes to this policy</h2>
+      <p>
+        We may update this policy from time to time. The date at the top of this page shows when
+        it was last revised.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        PEPEYA Events Limited, Uganda. Email
+        <a href={`mailto:${site.email}`}>{site.email}</a> or call
+        <a href={`tel:${site.phones[0].tel}`}>{site.phones[0].display}</a>.
+      </p>
+
+      <a class="legal__back" href="/">← Back to the website</a>
+    </div>
+  </article>
+</BaseLayout>

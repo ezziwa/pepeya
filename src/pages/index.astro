@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import WhoWeAre from '../components/WhoWeAre.astro';
+import VisionMission from '../components/VisionMission.astro';
+import FocusGrid from '../components/FocusGrid.astro';
+import ImageBand from '../components/ImageBand.astro';
+import Structure from '../components/Structure.astro';
+import Approach from '../components/Approach.astro';
+import WhyPepeya from '../components/WhyPepeya.astro';
+import WorkWithUs from '../components/WorkWithUs.astro';
+import Contact from '../components/Contact.astro';
+import { site } from '../config';
+
+const title = 'PEPEYA — Experiences, tourism, lifestyle & creative in Uganda';
+const description =
+  'PEPEYA Events Limited creates considered experiences across tourism, lifestyle, events and creative enterprise in Uganda and beyond. Start a conversation.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${site.url}/#organization`,
+      name: site.legalName,
+      alternateName: site.name,
+      url: site.url,
+      logo: `${site.url}/icons/icon-512.png`,
+      image: `${site.url}/og-image.jpg`,
+      description: site.description,
+      email: site.email,
+      telephone: site.phones[0].tel,
+      founder: {
+        '@type': 'Person',
+        name: site.founder.name,
+        jobTitle: site.founder.role,
+      },
+      address: {
+        '@type': 'PostalAddress',
+        addressCountry: 'UG',
+      },
+      areaServed: ['Uganda', 'East Africa'],
+      knowsAbout: ['Events', 'Tourism', 'Lifestyle', 'Creative direction'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      url: site.url,
+      name: site.name,
+      publisher: { '@id': `${site.url}/#organization` },
+      inLanguage: 'en',
+    },
+  ],
+};
+---
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <Hero />
+  <WhoWeAre />
+  <VisionMission />
+  <FocusGrid />
+  <ImageBand />
+  <Structure />
+  <Approach />
+  <WhyPepeya />
+  <WorkWithUs />
+  <Contact />
+</BaseLayout>

@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/legal.css';
+import { site } from '../config';
+---
+<BaseLayout
+  title="Terms of use — PEPEYA"
+  description="The terms that apply when you use the PEPEYA Events Limited website."
+  solidHeader
+>
+  <article class="legal container">
+    <header class="legal__head">
+      <p class="eyebrow">Legal</p>
+      <h1>Terms of use</h1>
+      <p class="legal__updated">Last updated · December 2026</p>
+    </header>
+
+    <div class="legal__body">
+      <p>
+        These terms apply to your use of the PEPEYA website. By using the site, you agree to them.
+      </p>
+
+      <h2>About this website</h2>
+      <p>
+        This website is operated by PEPEYA Events Limited, Uganda. It introduces our work and
+        allows you to get in touch with us. Nothing on this site is an offer capable of acceptance
+        or a binding commitment to provide services.
+      </p>
+
+      <h2>Content and intellectual property</h2>
+      <p>
+        The text, design, photography, logo and other materials on this site are owned by or
+        licensed to PEPEYA Events Limited. You may view and share links to the site, but you may
+        not reproduce, republish or use its content for commercial purposes without our written
+        permission.
+      </p>
+
+      <h2>Acceptable use</h2>
+      <p>
+        You agree not to misuse this website, attempt to gain unauthorised access to it, interfere
+        with its operation, or use the contact form to send unlawful, misleading or unsolicited
+        material.
+      </p>
+
+      <h2>External links</h2>
+      <p>
+        The site may link to third-party websites and services, including WhatsApp and Formspree.
+        We do not control those services and are not responsible for their content or practices.
+      </p>
+
+      <h2>Accuracy and availability</h2>
+      <p>
+        We aim to keep the information on this site accurate and the site available, but we do not
+        guarantee either. The site is provided “as is”, and we may change or withdraw it at any
+        time.
+      </p>
+
+      <h2>Limitation of liability</h2>
+      <p>
+        To the extent permitted by law, PEPEYA Events Limited is not liable for any indirect or
+        consequential loss arising from your use of this website. Nothing in these terms limits
+        liability that cannot lawfully be limited.
+      </p>
+
+      <h2>Governing law</h2>
+      <p>
+        These terms are governed by the laws of Uganda, and the courts of Uganda have exclusive
+        jurisdiction over any dispute arising from them.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about these terms? Email
+        <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+
+      <a class="legal__back" href="/">← Back to the website</a>
+    </div>
+  </article>
+</BaseLayout>

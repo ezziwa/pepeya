@@ -1,0 +1,86 @@
+---
+import { reasons } from '../data/reasons';
+---
+<section class="section section--ink why" aria-labelledby="why-title">
+  <div class="container">
+    <div class="why__head">
+      <div data-reveal>
+        <p class="eyebrow">Why PEPEYA</p>
+        <h2 class="why__title section-title" id="why-title">
+          A partner for the <span class="accent">whole idea.</span>
+        </h2>
+      </div>
+      <p class="why__intro lead" data-reveal style="--reveal-delay: 100ms">
+        The difference is in how the thinking connects — across audience, story, partners and
+        delivery.
+      </p>
+    </div>
+
+    <div class="why__grid">
+      {reasons.map((reason, index) => (
+        <article class="reason" data-reveal style={`--reveal-delay: ${index * 70}ms`}>
+          <span class="reason__rule" aria-hidden="true"></span>
+          <div class="reason__row">
+            <span class="reason__num">{reason.num}</span>
+            <div>
+              <h3 class="reason__title">{reason.title}</h3>
+              <p class="reason__text">{reason.text}</p>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.why__head {
+  display: grid;
+  grid-template-columns: 1fr 0.58fr;
+  gap: clamp(28px, 5vw, 80px);
+  align-items: end;
+  margin-bottom: clamp(50px, 7vw, 96px);
+}
+.why__title {
+  margin-top: clamp(26px, 3.4vw, 44px);
+  font-size: clamp(2.6rem, 5.1vw, 5rem);
+}
+.why__intro { max-width: 380px; justify-self: end; padding-bottom: 8px; }
+.why__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: clamp(40px, 6vw, 110px);
+  row-gap: clamp(34px, 4.4vw, 62px);
+}
+.reason { display: block; }
+.reason__rule { display: block; width: 100%; height: 1px; background: var(--line-gold); }
+.reason__row {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 22px;
+  padding-top: clamp(20px, 2.4vw, 30px);
+}
+.reason__num {
+  color: var(--gold);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 21px;
+  line-height: 1;
+}
+.reason__title {
+  font-size: clamp(1.35rem, 1.9vw, 1.7rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.reason__text { margin-top: 10px; color: var(--muted); font-size: 14px; line-height: 1.65; max-width: 38ch; }
+
+@media (max-width: 900px) {
+  .why__head { grid-template-columns: 1fr; align-items: start; }
+  .why__intro { justify-self: start; padding-bottom: 0; }
+}
+
+@media (max-width: 640px) {
+  .why__grid { grid-template-columns: 1fr; }
+}
+</style>

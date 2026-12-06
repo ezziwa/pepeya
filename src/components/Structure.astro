@@ -1,0 +1,133 @@
+---
+import { divisions } from '../data/divisions';
+---
+<section class="section section--clay structure" id="structure" aria-labelledby="structure-title">
+  <div class="container">
+    <div class="structure__head">
+      <div data-reveal>
+        <p class="eyebrow">03 / Our structure</p>
+        <h2 class="structure__title section-title" id="structure-title">
+          One vision.
+          <span class="accent structure__title-accent">Four lenses.</span>
+        </h2>
+      </div>
+      <div class="structure__intro" data-reveal style="--reveal-delay: 100ms">
+        <p class="lead">
+          Proposed operating divisions of PEPEYA Events Limited, each expressing a different area
+          of focus within the wider PEPEYA brand.
+        </p>
+        <p class="structure__note">These proposed operating divisions are not separate legal entities.</p>
+      </div>
+    </div>
+
+    <div class="divisions">
+      {divisions.map((division, index) => (
+        <button
+          class="division"
+          type="button"
+          data-reveal
+          style={`--reveal-delay: ${index * 70}ms`}
+          data-contact
+          data-contact-context={division.name}
+          data-contact-type={division.interest}
+        >
+          <span class="division__num">{division.num}</span>
+          <span class="division__name">
+            <span class="sr-only">Enquire about </span>{division.name}
+          </span>
+          <span class="division__text">{division.text}</span>
+          <span class="division__arrow" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none">
+              <path d="M2 14 14 2M5 2h9v9" stroke="currentColor" stroke-width="1.1" />
+            </svg>
+          </span>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.structure__head {
+  display: grid;
+  grid-template-columns: 1fr 0.72fr;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+  margin-bottom: clamp(52px, 7vw, 100px);
+}
+.structure__title {
+  margin-top: clamp(26px, 3.4vw, 44px);
+  font-size: clamp(2.7rem, 5.4vw, 5.2rem);
+}
+.structure__title-accent { display: block; }
+.structure__intro { padding-top: clamp(8px, 3vw, 54px); }
+.structure__note {
+  margin-top: 18px;
+  color: var(--muted-dim);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+.divisions { border-top: 1px solid var(--line); }
+.division {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1.3fr) minmax(0, 1.3fr) 40px;
+  gap: clamp(20px, 3vw, 48px);
+  align-items: center;
+  width: 100%;
+  padding: clamp(26px, 3.2vw, 40px) 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.45s var(--ease);
+}
+.division:hover { background: rgba(11, 12, 13, 0.18); }
+.division__num {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+}
+.division__name {
+  font-size: clamp(1.45rem, 2.5vw, 2.15rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  transition: color 0.4s var(--ease);
+}
+.division:hover .division__name { color: var(--gold); }
+.division__text {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 46ch;
+}
+.division__arrow {
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--gold);
+  transition: transform 0.4s var(--ease), border-color 0.4s, background 0.4s, color 0.4s;
+}
+.division__arrow svg { width: 13px; height: 13px; }
+.division:hover .division__arrow {
+  transform: translate(3px, -3px);
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .structure__head { grid-template-columns: 1fr; }
+  .structure__intro { padding-top: 0; }
+  .division { grid-template-columns: 34px minmax(0, 1fr) 34px; row-gap: 10px; }
+  .division__text { grid-column: 2 / 3; }
+  .division__arrow { grid-column: 3 / 4; grid-row: 1 / 2; }
+}
+</style>

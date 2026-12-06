@@ -1,0 +1,29 @@
+<button class="back-to-top" type="button" aria-label="Back to top" data-back-to-top hidden>
+  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <path d="M8 14V2M3 7l5-5 5 5" stroke="currentColor" stroke-width="1.2" />
+  </svg>
+</button>
+
+<style>
+.back-to-top {
+  position: fixed;
+  right: clamp(16px, 2.4vw, 34px);
+  bottom: clamp(16px, 2.4vw, 34px);
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line-gold);
+  border-radius: 50%;
+  background: rgba(11, 12, 13, 0.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--gold);
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, border-color 0.3s, opacity 0.4s, transform 0.4s;
+}
+.back-to-top[hidden] { display: none; }
+.back-to-top svg { width: 15px; height: 15px; }
+.back-to-top:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+</style>

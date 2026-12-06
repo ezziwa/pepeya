@@ -1,0 +1,219 @@
+---
+import { nav, site } from '../config';
+---
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="/#top" aria-label={`${site.name} — home`}>
+      <img class="brand__mark" src="/icons/logo-mark.png" alt="" width="34" height="24" />
+      <span class="brand__word">{site.name}</span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      {nav.map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))}
+    </nav>
+
+    <div class="header__actions">
+      <button
+        class="btn btn--small header__cta"
+        type="button"
+        data-contact
+        data-contact-context="Header"
+      >
+        Start a conversation
+        <svg viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M2 12 12 2M4 2h8v8" stroke="currentColor" stroke-width="1.2" />
+        </svg>
+      </button>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-haspopup="dialog"
+        data-nav-open
+      >
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog class="nav-dialog" data-nav-dialog aria-label="Site menu">
+  <div class="nav-dialog__inner">
+    <div class="nav-dialog__head">
+      <a class="brand" href="/#top" data-nav-close-link>
+        <img class="brand__mark" src="/icons/logo-mark.png" alt="" width="34" height="24" />
+        <span class="brand__word">{site.name}</span>
+      </a>
+      <button class="nav-dialog__close" type="button" aria-label="Close menu" data-nav-close>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="1.2" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="nav-dialog__nav" aria-label="Mobile">
+      {nav.map((item, i) => (
+        <a href={item.href} data-nav-link>
+          <span class="nav-dialog__num">0{i + 1}</span>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="nav-dialog__foot">
+      <div class="nav-dialog__contact">
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        {site.phones.map((phone) => (
+          <a href={`tel:${phone.tel}`}>{phone.display}</a>
+        ))}
+      </div>
+      <button class="btn btn--wide" type="button" data-contact data-contact-context="Mobile menu">
+        Start a conversation
+        <svg viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M2 12 12 2M4 2h8v8" stroke="currentColor" stroke-width="1.2" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<style>
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid transparent;
+  transition: background 0.5s var(--ease), border-color 0.5s var(--ease), backdrop-filter 0.5s var(--ease);
+}
+.site-header.is-scrolled,
+:global(.page-sub) .site-header {
+  background: rgba(11, 12, 13, 0.86);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-bottom-color: rgba(237, 230, 214, 0.08);
+}
+.site-header__inner {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+.brand { display: inline-flex; align-items: center; gap: 12px; }
+.brand__mark { width: 34px; height: auto; }
+.brand__word { font-size: 12px; font-weight: 500; letter-spacing: 0.42em; padding-left: 2px; }
+.nav { display: flex; align-items: center; gap: clamp(22px, 2.5vw, 40px); }
+.nav a {
+  position: relative;
+  padding-block: 6px;
+  color: rgba(237, 230, 214, 0.76);
+  font-size: 11.5px;
+  letter-spacing: 0.075em;
+  transition: color 0.3s;
+}
+.nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.4s var(--ease);
+}
+.nav a:hover { color: var(--cream); }
+.nav a:hover::after { width: 100%; }
+.header__actions { display: flex; align-items: center; gap: 18px; }
+.header__cta { white-space: nowrap; }
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 44px;
+  height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  cursor: pointer;
+}
+.menu-toggle span { display: block; width: 22px; height: 1px; background: var(--cream); }
+
+.nav-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--espresso-deep);
+  color: var(--cream);
+}
+.nav-dialog::backdrop { background: rgba(0, 0, 0, 0.65); }
+.nav-dialog__inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 22px var(--gutter) 34px;
+  animation: navIn 0.45s var(--ease-out) both;
+}
+@keyframes navIn { from { opacity: 0; transform: translateY(12px); } }
+.nav-dialog__head { display: flex; align-items: center; justify-content: space-between; }
+.nav-dialog__close {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  cursor: pointer;
+}
+.nav-dialog__close svg { width: 18px; height: 18px; }
+.nav-dialog__nav {
+  display: flex;
+  flex-direction: column;
+  margin-block: auto;
+  padding-block: 32px;
+}
+.nav-dialog__nav a {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(1.9rem, 7vw, 3rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.nav-dialog__num {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+}
+.nav-dialog__foot { display: grid; gap: 22px; }
+.nav-dialog__contact { display: grid; gap: 6px; color: var(--muted); font-size: 14px; }
+.nav-dialog__contact a:hover { color: var(--gold); }
+
+@media (max-width: 1080px) {
+  .nav { display: none; }
+  .menu-toggle { display: flex; }
+}
+@media (max-width: 640px) {
+  .header__cta { display: none; }
+  .brand__mark { width: 30px; }
+  .brand__word { font-size: 11px; letter-spacing: 0.36em; }
+}
+</style>

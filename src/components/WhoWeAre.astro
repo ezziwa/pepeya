@@ -1,0 +1,107 @@
+---
+import { Image } from 'astro:assets';
+import hostess from '../assets/images/who-hostess.jpg';
+---
+<section class="section section--espresso who" id="who" aria-labelledby="who-title">
+  <div class="container">
+    <div class="who__grid">
+      <div class="who__head" data-reveal>
+        <p class="eyebrow">01 / Who we are</p>
+        <h2 class="who__title section-title" id="who-title">
+          Ideas with purpose.
+          <span class="accent who__title-accent">Experiences with presence.</span>
+        </h2>
+      </div>
+
+      <div class="who__body" data-reveal style="--reveal-delay: 120ms">
+        <p class="lead">
+          PEPEYA is the public-facing brand of <strong>PEPEYA Events Limited</strong>, based in
+          <strong>Uganda</strong>. We focus on shaping meaningful experiences, commercial opportunities,
+          and creative collaborations.
+        </p>
+        <p class="lead">
+          Our outlook connects destinations, hospitality, culture, brands, and communities — making
+          space for ideas that feel considered and relevant to the people they serve.
+        </p>
+        <div class="meta-line">
+          <span>Based in Uganda</span>
+          <span>Built around possibility</span>
+        </div>
+      </div>
+
+      <figure class="who__figure" data-reveal style="--reveal-delay: 220ms">
+        <div class="who__image">
+          <Image
+            src={hostess}
+            alt="A host welcoming guests inside a lodge overlooking the Ugandan hills."
+            widths={[360, 564, 760]}
+            sizes="(max-width: 700px) 100vw, (max-width: 1100px) 60vw, 30vw"
+            loading="lazy"
+            quality={82}
+          />
+        </div>
+        <figcaption>Uganda · Hospitality</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.who__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr 0.8fr;
+  gap: clamp(28px, 3.6vw, 56px);
+  align-items: start;
+}
+.who__title {
+  margin-top: clamp(28px, 4vw, 52px);
+  font-size: clamp(2.3rem, 4.1vw, 4rem);
+  line-height: 0.98;
+}
+.who__title-accent { display: block; margin-top: 0.16em; }
+.who__body { padding-top: clamp(48px, 6.4vw, 96px); }
+.who__body p + p { margin-top: 22px; }
+.who__body strong { color: var(--cream); font-weight: 500; }
+.who__body .meta-line { margin-top: clamp(34px, 5vw, 64px); }
+.who__figure { margin: 0; padding-top: clamp(0px, 2.6vw, 38px); }
+.who__image { position: relative; overflow: hidden; background: var(--espresso-deep); }
+.who__image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 12, 13, 0.06) 40%, rgba(11, 12, 13, 0.34) 100%);
+  pointer-events: none;
+}
+.who__image :global(img) {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 52% 32%;
+  transition: transform 1.4s var(--ease-out);
+}
+.who__figure:hover .who__image :global(img) { transform: scale(1.025); }
+.who__figure figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1100px) {
+  .who__grid { grid-template-columns: 1fr 1fr; }
+  .who__figure {
+    grid-column: 1 / -1;
+    padding-top: 12px;
+    max-width: 720px;
+  }
+  .who__image :global(img) { aspect-ratio: 16 / 9; object-position: 50% 30%; }
+}
+
+@media (max-width: 700px) {
+  .who__grid { grid-template-columns: 1fr; }
+  .who__body { padding-top: 0; }
+  .who__figure { max-width: none; }
+  .who__image :global(img) { aspect-ratio: 4 / 5; object-position: 52% 30%; }
+}
+</style>

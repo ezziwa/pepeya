@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import texture1 from '../assets/images/texture-1.jpg';
+import texture2 from '../assets/images/texture-2.jpg';
+import texture3 from '../assets/images/texture-3.jpg';
+
+const images = [
+  { src: texture1, alt: 'Detail of a candlelit table setting at an outdoor event.' },
+  { src: texture2, alt: 'Lighting rig and trusses above an event venue.' },
+  { src: texture3, alt: 'Architectural detail of a hospitality venue in the evening.' },
+];
+---
+<section class="band" aria-label="Moments from our productions">
+  {images.map((item, index) => (
+    <figure class="band__item" data-reveal style={`--reveal-delay: ${index * 110}ms`}>
+      <Image
+        src={item.src}
+        alt={item.alt}
+        widths={[500, 760]}
+        sizes="(max-width: 760px) 100vw, 33vw"
+        loading="lazy"
+        quality={80}
+      />
+    </figure>
+  ))}
+</section>
+
+<style>
+.band {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  background: var(--ink);
+  border-block: 3px solid var(--ink);
+}
+.band__item {
+  position: relative;
+  margin: 0;
+  height: clamp(260px, 32vw, 470px);
+  overflow: hidden;
+  background: var(--espresso-deep);
+}
+.band__item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 12, 13, 0.12), transparent 35%, rgba(11, 12, 13, 0.42));
+  pointer-events: none;
+}
+.band__item :global(img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.6s var(--ease-out), filter 0.6s var(--ease);
+}
+.band__item:hover :global(img) { transform: scale(1.035); filter: brightness(1.06); }
+
+@media (max-width: 760px) {
+  .band { grid-template-columns: 1fr; }
+  .band__item { height: 62vw; max-height: 340px; }
+}
+</style>
