@@ -1,13 +1,13 @@
 ---
 import { Image } from 'astro:assets';
-import texture1 from '../assets/images/texture-1.jpg';
-import texture2 from '../assets/images/texture-2.jpg';
-import texture3 from '../assets/images/texture-3.jpg';
+import band1 from '../assets/images/gallery/16.jpeg';
+import band2 from '../assets/images/gallery/17.jpeg';
+import band3 from '../assets/images/gallery/33.jpeg';
 
 const images = [
-  { src: texture1, alt: 'Detail of a candlelit table setting at an outdoor event.' },
-  { src: texture2, alt: 'Lighting rig and trusses above an event venue.' },
-  { src: texture3, alt: 'Architectural detail of a hospitality venue in the evening.' },
+  { src: band1, alt: 'PEPEYA events and experiences' },
+  { src: band2, alt: 'PEPEYA events and experiences' },
+  { src: band3, alt: 'PEPEYA events and experiences' },
 ];
 ---
 <section class="band" aria-label="Moments from our productions">
@@ -16,7 +16,7 @@ const images = [
       <Image
         src={item.src}
         alt={item.alt}
-        widths={[500, 760]}
+        widths={[400, 600, 800]}
         sizes="(max-width: 760px) 100vw, 33vw"
         loading="lazy"
         quality={80}
