@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/legal.css';
 import { site } from '../config';
+import EmailLink from '../components/EmailLink.astro';
 ---
 <BaseLayout
   title="Terms of use — PEPEYA"
@@ -71,7 +72,7 @@ import { site } from '../config';
       <h2>Contact</h2>
       <p>
         Questions about these terms? Email
-        <a href={`mailto:${site.email}`}>{site.email}</a>.
+        <EmailLink address={site.email} />.
       </p>
 
       <a class="legal__back" href="/">← Back to the website</a>

@@ -48,3 +48,10 @@ be requested from the client for the cleanest possible result.
   https://www.fontshare.com/fonts/satoshi
 - **Instrument Serif** — Google Fonts, SIL Open Font License 1.1.
   License text: `public/fonts/OFL-InstrumentSerif.txt`.
+
+## Gallery
+
+The gallery section is a masonry grid with a full-screen lightbox. Its photos live in
+`src/assets/images/gallery/` (32 JPEGs) and are picked up automatically by the component via a
+glob — add or remove files there, no code change needed. The original files the client supplied
+stay in `images/Gallery/` and are git-ignored to avoid storing them twice.

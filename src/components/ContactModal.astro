@@ -1,5 +1,7 @@
 ---
 import { site } from '../config';
+import EmailLink from './EmailLink.astro';
+import { encodeEmail } from '../lib/email';
 
 const interests = [
   'General enquiry',
@@ -9,6 +11,7 @@ const interests = [
   'Creative',
   'Partnership / sponsorship',
   'Media / press',
+  'Bookings / reservations',
 ];
 ---
 <dialog class="contact-dialog" data-contact-dialog aria-labelledby="contact-title">
@@ -34,7 +37,8 @@ const interests = [
       action={site.web3forms.endpoint}
       data-contact-form
       data-key={site.web3forms.key}
-      data-email={site.email}
+      data-bookings-key={site.web3forms.bookingsKey}
+      data-email={encodeEmail(site.email)}
     >
       <div class="form-grid">
         <label class="field">
@@ -102,7 +106,8 @@ const interests = [
 
     <div class="contact-dialog__alt">
       <span>Prefer to write directly?</span>
-      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <EmailLink address={site.email} />
+      <EmailLink address={site.bookingsEmail} />
       <a href={site.whatsapp.url} target="_blank" rel="noopener noreferrer">WhatsApp</a>
     </div>
   </div>

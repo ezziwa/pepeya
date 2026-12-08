@@ -1,0 +1,18 @@
+---
+import { emailEntities, encodeEmail } from '../lib/email';
+
+interface Props {
+  address: string;
+  label?: string;
+  className?: string;
+}
+
+const { address, label, className = '' } = Astro.props;
+---
+<a
+  class={['email-link', className].filter(Boolean).join(' ')}
+  href="#"
+  data-email={encodeEmail(address)}
+>
+  <span set:html={emailEntities(label ?? address)} />
+</a>

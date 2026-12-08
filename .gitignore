@@ -4,6 +4,7 @@ dist/
 .env
 .env.production
 _work/
+images/Gallery/
 .DS_Store
 *.log
 .wrangler/

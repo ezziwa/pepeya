@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EmailLink from '../components/EmailLink.astro';
+import { site } from '../config';
 ---
 <BaseLayout
   title="Page not found — PEPEYA"
@@ -22,7 +24,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <path d="M2 12 12 2M4 2h8v8" stroke="currentColor" stroke-width="1.2" />
         </svg>
       </a>
-      <a class="text-link" href="mailto:pepeyaeventsltd@gmail.com">Email us</a>
+      <EmailLink className="text-link" address={site.email} label="Email us" />
     </div>
   </section>
 </BaseLayout>

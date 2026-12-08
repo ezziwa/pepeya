@@ -1,3 +1,5 @@
+import { decodeEmail } from '../lib/email';
+
 const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------------------------------------------------------
@@ -23,9 +25,10 @@ backToTop?.addEventListener('click', () => {
    --------------------------------------------------------- */
 const navDialog = document.querySelector<HTMLDialogElement>('[data-nav-dialog]');
 const contactDialog = document.querySelector<HTMLDialogElement>('[data-contact-dialog]');
+const galleryDialog = document.querySelector<HTMLDialogElement>('[data-gallery-dialog]');
 
 function syncScrollLock() {
-  const open = Boolean(navDialog?.open || contactDialog?.open);
+  const open = Boolean(navDialog?.open || contactDialog?.open || galleryDialog?.open);
   document.documentElement.classList.toggle('has-dialog', open);
 }
 
@@ -50,6 +53,9 @@ navDialog?.addEventListener('click', (event) => {
 });
 navDialog?.addEventListener('close', syncScrollLock);
 
+/* ---------------------------------------------------------
+   Contact dialog
+   --------------------------------------------------------- */
 const contactForm = contactDialog?.querySelector<HTMLFormElement>('[data-contact-form]');
 const interestSelect = contactDialog?.querySelector<HTMLSelectElement>('[data-interest]');
 const subjectField = contactDialog?.querySelector<HTMLInputElement>('[data-subject]');
@@ -109,6 +115,17 @@ contactDialog?.addEventListener('click', (event) => {
 contactDialog?.addEventListener('close', syncScrollLock);
 
 /* ---------------------------------------------------------
+   Protected email links — decode on click
+   --------------------------------------------------------- */
+document.querySelectorAll<HTMLAnchorElement>('a.email-link[data-email]').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    const email = decodeEmail(link.dataset.email ?? '');
+    if (email) window.location.href = `mailto:${email}`;
+  });
+});
+
+/* ---------------------------------------------------------
    Contact form — Web3Forms with mailto fallback
    --------------------------------------------------------- */
 function setSubmitting(isSubmitting: boolean) {
@@ -136,8 +153,11 @@ contactForm?.addEventListener('submit', async (event) => {
   }
 
   const endpoint = contactForm.action;
-  const accessKey = contactForm.dataset.key ?? '';
-  const fallbackEmail = contactForm.dataset.email ?? '';
+  const fallbackEmail = decodeEmail(contactForm.dataset.email ?? '');
+  const bookingsKey = (contactForm.dataset.bookingsKey ?? '').trim();
+  const interest = String(data.get('interest') ?? '');
+  let accessKey = contactForm.dataset.key ?? '';
+  if (bookingsKey && interest === 'Bookings / reservations') accessKey = bookingsKey;
 
   if (!accessKey) {
     const lines = [
@@ -158,7 +178,8 @@ contactForm?.addEventListener('submit', async (event) => {
   if (formStatus) formStatus.textContent = '';
 
   try {
-    const payload = Object.fromEntries(data.entries());
+    const payload: Record<string, unknown> = Object.fromEntries(data.entries());
+    payload.access_key = accessKey;
     const response = await fetch(endpoint, {
       method: 'POST',
       body: JSON.stringify(payload),
@@ -199,6 +220,74 @@ contactDialog?.querySelector<HTMLButtonElement>('[data-success-reset]')?.addEven
   }
   const firstField = contactForm?.querySelector<HTMLElement>('input, select, textarea');
   firstField?.focus();
+});
+
+/* ---------------------------------------------------------
+   Gallery lightbox
+   --------------------------------------------------------- */
+type GalleryItem = { src: string; alt: string };
+const galleryDataEl = document.querySelector<HTMLScriptElement>('[data-gallery-data]');
+const galleryImage = galleryDialog?.querySelector<HTMLImageElement>('[data-gallery-image]');
+const galleryCount = galleryDialog?.querySelector<HTMLElement>('[data-gallery-count]');
+const galleryItems: GalleryItem[] = galleryDataEl
+  ? (JSON.parse(galleryDataEl.textContent ?? '[]') as GalleryItem[])
+  : [];
+let galleryIndex = 0;
+
+function showGalleryImage() {
+  if (!galleryImage || !galleryCount || !galleryItems.length) return;
+  const item = galleryItems[galleryIndex];
+  if (!item) return;
+  galleryImage.src = item.src;
+  galleryImage.alt = item.alt;
+  galleryCount.textContent = `${galleryIndex + 1} / ${galleryItems.length}`;
+}
+
+function openGallery(index: number) {
+  if (!galleryDialog) return;
+  if (navDialog?.open) navDialog.close();
+  if (contactDialog?.open) contactDialog.close();
+  galleryIndex = index;
+  showGalleryImage();
+  if (!galleryDialog.open) galleryDialog.showModal();
+  syncScrollLock();
+}
+
+function closeGallery() {
+  if (galleryDialog?.open) galleryDialog.close();
+  syncScrollLock();
+}
+
+document.querySelectorAll<HTMLButtonElement>('[data-gallery-item]').forEach((button) => {
+  button.addEventListener('click', () => openGallery(Number(button.dataset.index ?? 0)));
+});
+galleryDialog?.querySelector('[data-gallery-close]')?.addEventListener('click', closeGallery);
+galleryDialog?.querySelector('[data-gallery-prev]')?.addEventListener('click', () => {
+  if (!galleryItems.length) return;
+  galleryIndex = (galleryIndex - 1 + galleryItems.length) % galleryItems.length;
+  showGalleryImage();
+});
+galleryDialog?.querySelector('[data-gallery-next]')?.addEventListener('click', () => {
+  if (!galleryItems.length) return;
+  galleryIndex = (galleryIndex + 1) % galleryItems.length;
+  showGalleryImage();
+});
+galleryDialog?.addEventListener('click', (event) => {
+  if (event.target === galleryDialog) closeGallery();
+});
+galleryDialog?.addEventListener('close', syncScrollLock);
+galleryDialog?.addEventListener('keydown', (event) => {
+  if (!galleryDialog.open || !galleryItems.length) return;
+  if (event.key === 'ArrowLeft') {
+    event.preventDefault();
+    galleryIndex = (galleryIndex - 1 + galleryItems.length) % galleryItems.length;
+    showGalleryImage();
+  }
+  if (event.key === 'ArrowRight') {
+    event.preventDefault();
+    galleryIndex = (galleryIndex + 1) % galleryItems.length;
+    showGalleryImage();
+  }
 });
 
 /* ---------------------------------------------------------

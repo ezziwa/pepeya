@@ -8,6 +8,7 @@ import ImageBand from '../components/ImageBand.astro';
 import Structure from '../components/Structure.astro';
 import Approach from '../components/Approach.astro';
 import WhyPepeya from '../components/WhyPepeya.astro';
+import Gallery from '../components/Gallery.astro';
 import WorkWithUs from '../components/WorkWithUs.astro';
 import Contact from '../components/Contact.astro';
 import { site } from '../config';
@@ -28,7 +29,6 @@ const jsonLd = {
       logo: `${site.url}/icons/icon-512.png`,
       image: `${site.url}/og-image.jpg`,
       description: site.description,
-      email: site.email,
       telephone: site.phones[0].tel,
       founder: {
         '@type': 'Person',
@@ -62,6 +62,7 @@ const jsonLd = {
   <Structure />
   <Approach />
   <WhyPepeya />
+  <Gallery />
   <WorkWithUs />
   <Contact />
 </BaseLayout>

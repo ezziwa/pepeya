@@ -1,5 +1,6 @@
 ---
 import { site } from '../config';
+import EmailLink from './EmailLink.astro';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -15,7 +16,8 @@ const year = new Date().getFullYear();
         <a href="/terms">Terms of use</a>
       </nav>
       <div class="footer__contact-links">
-        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <EmailLink address={site.email} />
+        <EmailLink address={site.bookingsEmail} />
         <a href={site.whatsapp.url} target="_blank" rel="noopener noreferrer">WhatsApp</a>
       </div>
       <a class="footer__to-top" href="#top">
@@ -69,12 +71,13 @@ const year = new Date().getFullYear();
   color: var(--muted);
   font-size: 11px;
   letter-spacing: 0.13em;
-  text-transform: uppercase;
   transition: color 0.3s;
 }
+.footer__links a { text-transform: uppercase; }
+.footer__contact-links a { text-transform: none; font-size: 12.5px; letter-spacing: 0.02em; }
 .footer__links a:hover,
 .footer__contact-links a:hover { color: var(--gold); }
-.footer__contact-links { display: flex; gap: 24px; margin-left: auto; }
+.footer__contact-links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-left: auto; }
 .footer__to-top {
   display: inline-flex;
   align-items: center;

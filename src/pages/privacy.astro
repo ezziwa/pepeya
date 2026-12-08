@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/legal.css';
 import { site } from '../config';
+import EmailLink from '../components/EmailLink.astro';
 ---
 <BaseLayout
   title="Privacy policy — PEPEYA"
@@ -57,7 +58,7 @@ import { site } from '../config';
       <p>
         You may ask us for a copy of the information you have shared, ask us to correct it, or ask
         us to delete it. To make a request, email
-        <a href={`mailto:${site.email}`}>{site.email}</a>.
+        <EmailLink address={site.email} />.
       </p>
 
       <h2>Changes to this policy</h2>
@@ -69,7 +70,7 @@ import { site } from '../config';
       <h2>Contact</h2>
       <p>
         PEPEYA Events Limited, Uganda. Email
-        <a href={`mailto:${site.email}`}>{site.email}</a> or call
+        <EmailLink address={site.email} /> or call
         <a href={`tel:${site.phones[0].tel}`}>{site.phones[0].display}</a>.
       </p>
 

@@ -1,5 +1,6 @@
 ---
 import { nav, site } from '../config';
+import EmailLink from './EmailLink.astro';
 ---
 <header class="site-header" data-header>
   <div class="site-header__inner">
@@ -64,7 +65,8 @@ import { nav, site } from '../config';
 
     <div class="nav-dialog__foot">
       <div class="nav-dialog__contact">
-        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <EmailLink address={site.email} />
+        <EmailLink address={site.bookingsEmail} />
         {site.phones.map((phone) => (
           <a href={`tel:${phone.tel}`}>{phone.display}</a>
         ))}

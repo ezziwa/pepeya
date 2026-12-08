@@ -1,5 +1,6 @@
 ---
 import { site } from '../config';
+import EmailLink from './EmailLink.astro';
 ---
 <section class="section section--ink contact" id="contact" aria-labelledby="contact-heading">
   <div class="container">
@@ -48,8 +49,12 @@ import { site } from '../config';
             </dd>
           </div>
           <div class="contact__row">
-            <dt>Email</dt>
-            <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+            <dt>General</dt>
+            <dd><EmailLink address={site.email} /></dd>
+          </div>
+          <div class="contact__row">
+            <dt>Bookings</dt>
+            <dd><EmailLink address={site.bookingsEmail} /></dd>
           </div>
         </dl>
       </div>

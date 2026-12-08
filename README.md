@@ -6,7 +6,7 @@ and CSS — the mockup JPGs are references, not page assets — with responsive 
 interactions and a Web3Forms-powered contact dialog.
 
 - Production: `https://pepeyaevents.com`
-- Contact: `pepeyaeventsltd@gmail.com` · `+256 704 196 300` · `+256 731 613 194`
+- Contact: `info@pepeyaevents.com` · `bookings@pepeyaevents.com` · `+256 704 196 300` · `+256 731 613 194`
 
 ## Stack
 
@@ -36,6 +36,12 @@ access key from `src/config.ts`, then shows an inline success state without leav
 - `subject` is set from the CTA that opened the dialog (for example “Website enquiry — PEPEYA
   Experiences”). `from_name` is “PEPEYA Website”. The visitor’s `email` becomes the reply-to.
 - `botcheck` is the honeypot. If it is filled, the submission is silently discarded.
+- Both `info@pepeyaevents.com` and `bookings@pepeyaevents.com` are shown in the contact section,
+  footer, mobile menu and dialog. Email links are obfuscated (character-code data decoded on
+  click) so the literal addresses do not appear in the HTML source.
+- Set the primary key's recipient to `info@pepeyaevents.com` in the Web3Forms dashboard. To send
+  “Bookings / reservations” enquiries to `bookings@pepeyaevents.com` instead, create a second
+  Web3Forms key and set `PUBLIC_WEB3FORMS_KEY_BOOKINGS`; the form routes automatically.
 - If a localhost test is rejected by CORS or bot protection, test on the deployed domain. The
   production origin is approved by Web3Forms; change the website URL in the Web3Forms dashboard if
   the domain changes.
@@ -83,7 +89,7 @@ Custom-domain Pages deployments do not need the `base` change.
 
 | What | Where |
 | --- | --- |
-| Email, phones, WhatsApp, founder, domain, Web3Forms key | `src/config.ts` |
+| Emails (`info@` / `bookings@`), phones, WhatsApp, founder, Web3Forms keys | `src/config.ts` |
 | Navigation | `src/config.ts` (`nav`) |
 | Six focus areas | `src/data/focus.ts` |
 | Four divisions | `src/data/divisions.ts` |
@@ -102,9 +108,10 @@ currently displayed.
 src/
   assets/images/      cropped, graded photography
   components/         Header, Hero, WhoWeAre, VisionMission, FocusGrid, ImageBand,
-                      Structure, Approach, WhyPepeya, WorkWithUs, Contact, Footer,
-                      ContactModal, BackToTop
+                      Structure, Approach, WhyPepeya, Gallery, WorkWithUs, Contact,
+                      Footer, ContactModal, EmailLink, BackToTop
   data/               typed content for the repeated sections
+  lib/                email obfuscation helpers
   layouts/            BaseLayout.astro (metadata, fonts, header/footer, modal)
   pages/              index, privacy, terms, 404, sitemap.xml
   scripts/main.ts     menu, dialog, form, reveals, back-to-top
@@ -131,6 +138,11 @@ python scripts/extract-images.py
 
 The logo was keyed from its black JPEG background for the header, favicon and social card. A
 vector original would be an improvement.
+
+The **Gallery** section is a masonry grid with a full-screen lightbox (prev/next, keyboard
+arrows, Escape to close). Add or remove photos in `src/assets/images/gallery/`; the component
+globs the folder and picks them up automatically. The source files live in `images/Gallery/`
+and are git-ignored to avoid duplicating them in the repository.
 
 ## Preview
 
