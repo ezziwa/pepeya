@@ -290,6 +290,19 @@ galleryDialog?.addEventListener('keydown', (event) => {
   }
 });
 
+/* Gallery horizontal scroll controls */
+const galleryScroller = document.querySelector<HTMLElement>('[data-gallery-scroller]');
+function scrollGallery(direction: number) {
+  if (!galleryScroller) return;
+  const distance = Math.round(galleryScroller.clientWidth * 0.85);
+  galleryScroller.scrollBy({
+    left: direction * distance,
+    behavior: prefersReduced ? 'auto' : 'smooth',
+  });
+}
+document.querySelector('[data-gallery-scroll-prev]')?.addEventListener('click', () => scrollGallery(-1));
+document.querySelector('[data-gallery-scroll-next]')?.addEventListener('click', () => scrollGallery(1));
+
 /* ---------------------------------------------------------
    Scroll reveals
    --------------------------------------------------------- */
