@@ -2,7 +2,7 @@ export type FocusItem = {
   num: string;
   title: string;
   text: string;
-  image: 'experiences' | 'tourism' | 'lifestyle' | 'events' | 'partnership' | 'community';
+  image: 'experiences' | 'tourism' | 'lifestyle' | 'events' | 'creative' | 'partnership';
   alt: string;
 };
 
@@ -39,14 +39,14 @@ export const focus: FocusItem[] = [
     num: '05',
     title: 'Partnership & sponsorship concepts',
     text: 'Collaborative ideas that align shared interests and value.',
-    image: 'partnership',
-    alt: 'PEPEYA partnership and sponsorship concept.',
+    image: 'creative',
+    alt: 'A creative team reviewing photography together around a table.',
   },
   {
     num: '06',
     title: 'Brand & community experiences',
     text: 'Moments designed to encourage meaningful connection.',
-    image: 'community',
-    alt: 'Warm architectural detail of a hospitality venue at night.',
+    image: 'partnership',
+    alt: 'PEPEYA brand and community experience.',
   },
 ];
